@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Product Search</title>
+</head>
+
+<body>
+
+    <h2>Product Search</h2>
+
+    <input type="text" id="searchBox" placeholder="Search products...">
+    
+
+    <ul id="productList">
+
+        <li>Laptop</li>
+        <li>Mobile Phone</li>
+        <li>Headphones</li>
+        <li>Keyboard</li>
+        <li>Mouse</li>
+        <li>Monitor</li>
+        <li>Tablet</li>
+        <li>Smart Watch</li>
+        <li>Printer</li>
+        <li>Camera</li>
+
+    </ul>
+
+
+<script>
+
+    const searchBox = document.getElementById("searchBox");
+
+    const products = document.querySelectorAll("#productList li");
+
+
+    searchBox.addEventListener("input", function() {
+
+        const searchText = searchBox.value.toLowerCase();
+
+        products.forEach(function(product) {
+
+            const productName = product.textContent.toLowerCase();
+
+            if (productName.includes(searchText)) {
+
+                product.style.display = "";
+
+            } else {
+
+                product.style.display = "none";
+
+            }
+
+        });
+
+
+
+    });
+
+</script>
+</body>
+</html>
