@@ -63,16 +63,32 @@
     cartList.innerHTML = list.length
       ? list.map(i => `
           <li>
-            <span>${i.name} × ${i.qty} - Rs. ${i.price * i.qty}</span>
-            <button type="button" class="remove-btn" data-id="${i.id}">Remove</button>
+            <div class="mini-info">
+              <span class="mini-name">${i.name}</span>
+              <span class="mini-price">Rs. ${i.price * i.qty}</span>
+            </div>
+            <div class="mini-actions">
+              <div class="qty-stepper">
+                <button type="button" data-action="dec" data-id="${i.id}" aria-label="Decrease quantity of ${i.name}">−</button>
+                <span>${i.qty}</span>
+                <button type="button" data-action="inc" data-id="${i.id}" aria-label="Increase quantity of ${i.name}">+</button>
+              </div>
+              <button type="button" class="remove-btn" data-action="remove" data-id="${i.id}">Remove</button>
+            </div>
           </li>`).join('')
       : '<li class="empty">Your cart is empty</li>';
     cartTotal.textContent = Cart.total();
   }
 
   cartList.addEventListener('click', e => {
-    const btn = e.target.closest('.remove-btn');
-    if (btn) Cart.remove(Number(btn.dataset.id));
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const item = Cart.items().find(i => i.id === id);
+    if (!item) return;
+    if (btn.dataset.action === 'inc') Cart.setQty(id, item.qty + 1);
+    if (btn.dataset.action === 'dec') Cart.setQty(id, item.qty - 1); // 0 removes the line
+    if (btn.dataset.action === 'remove') Cart.remove(id);             // removes the whole line
   });
 
   cartBtn.addEventListener('click', e => {
@@ -82,7 +98,10 @@
   });
 
   document.addEventListener('click', e => {
-    if (!miniCart.hidden && !e.target.closest('.cart-wrap')) miniCart.hidden = true;
+    // composedPath() is captured before the click, so it still works when the
+    // clicked button was removed from the DOM by a re-render
+    const wrap = cartBtn.closest('.cart-wrap');
+    if (!miniCart.hidden && !e.composedPath().includes(wrap)) miniCart.hidden = true;
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') miniCart.hidden = true;

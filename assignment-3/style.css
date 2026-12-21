@@ -20,7 +20,6 @@ body { margin: 0; font-family: Arial, sans-serif; background-color: #fffaf5; }
 /* ===== Headings, footer ===== */
 .menu-title { font-size: 32px; font-weight: 800; letter-spacing: 2px; }
 .menu-subtitle { color: #777; }
-.category-title { font-size: 24px; margin-bottom: 16px; }
 .status-msg { text-align: center; color: #777; }
 
 .site-footer { background-color: #222; color: #fff; padding: 35px 0 20px; margin-top: 50px; }
@@ -100,6 +99,12 @@ body { margin: 0; font-family: Arial, sans-serif; background-color: #fffaf5; }
 }
 .mini-link { border: 1px solid var(--red); color: var(--red); margin-bottom: 8px; }
 .mini-checkout { background: var(--red); color: #fff; }
+
+.mini-cart li { flex-direction: column; align-items: stretch; }
+.mini-info { display: flex; justify-content: space-between; gap: 10px; }
+.mini-price { font-weight: 700; white-space: nowrap; }
+.mini-actions { display: flex; justify-content: space-between; align-items: center; }
+.mini-cart .qty-stepper button { width: 26px; height: 26px; font-size: 16px; }
 
 /* ===== Mega menu / mobile accordion ===== */
 .mega-item { display: none; }
