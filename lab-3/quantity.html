@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quantity Stepper</title>
+</head>
+<body>
+
+    <h2>Quantity Selector</h2>
+
+    <button id="decrease">-</button>
+
+    <span id="quantity">1</span>
+
+    <button id="increase">+</button>
+
+<script>
+
+    let quantity = 1;
+
+    increaseBtn.addEventListener("click", function() {
+
+        quantity++;
+
+        quantityDisplay.textContent = quantity;
+
+    });
+
+
+    decreaseBtn.addEventListener("click", function() {
+
+        if (quantity > 1) {
+
+            quantity--;
+
+            quantityDisplay.textContent = quantity;
+
+        }
+
+    });
+
+
+    const quantityDisplay = document.getElementById("quantity");
+    const increaseBtn = document.getElementById("increase");
+    const decreaseBtn = document.getElementById("decrease");
+
+</script>
+</body>
+</html>
