@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 4 | Dagwood Products API</title>
+<link rel="icon" href="data:,">
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; background: #fffaf5; color: #222; }
+  main { max-width: 700px; margin: 40px auto; padding: 0 16px; }
+  h1 { font-weight: 800; letter-spacing: 2px; text-align: center; }
+  p.note { text-align: center; color: #777; }
+  ul { list-style: none; padding: 0; }
+  li {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: #fff; border: 1px solid #eee; border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(0,0,0,.06);
+  }
+  .name { font-weight: 700; }
+  .cat { color: #777; font-size: 13px; }
+  .price { color: #d62828; font-weight: 800; white-space: nowrap; }
+  .error { color: #d62828; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PRODUCTS</h1>
+  <p class="note">Loaded from <code>GET /api/products</code></p>
+  <ul id="list"><li>Loading…</li></ul>
+</main>
+
+<script>
+  // If this page is served by the Express server, '' (same origin) works.
+  // If you open it with Live Server instead, point at the server directly.
+  const API = location.port === '3000' ? '' : 'http://localhost:3000';
+  const list = document.getElementById('list');
+
+  fetch(API + '/api/products')
+    .then(res => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(products => {
+      list.innerHTML = products.map(p => `
+        <li>
+          <div>
+            <div class="name">${p.name}</div>
+            <div class="cat">${p.category}</div>
+          </div>
+          <div class="price">Rs. ${p.price}</div>
+        </li>`).join('');
+    })
+    .catch(err => {
+      list.innerHTML = '<li class="error">Could not load products. Is the server running? (' + err.message + ')</li>';
+      console.warn(err.message);
+    });
+</script>
+</body>
+</html>
