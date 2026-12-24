@@ -22,6 +22,10 @@
         <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
       </ul>
       <a class="cart-link" href="/#cart">Cart</a>
+      <% if (locals.adminPage && locals.isAdmin) { %>
+        <form method="post" action="/admin/logout" class="ms-2"><button class="btn btn-outline-danger">Logout</button></form>
+      <% } %>
     </div>
   </div>
 </nav>
+<% (locals.messages || []).forEach(m => { %><div class="container mt-3"><div class="alert alert-warning"><%= m %></div></div><% }) %>

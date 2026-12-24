@@ -1,0 +1,10 @@
+<%- include('../partials/header', { title: 'Admin Login | Dagwood' }) %>
+<main class="container my-5" style="max-width: 420px">
+  <h1 class="menu-title text-center mb-4">ADMIN LOGIN</h1>
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+  <form method="post" action="/admin/login">
+    <input class="form-control mb-3" type="password" name="password" placeholder="Password" aria-label="Password">
+    <button class="detail-add-btn">Log in</button>
+  </form>
+</main>
+<%- include('../partials/footer') %>
