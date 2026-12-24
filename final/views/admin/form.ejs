@@ -1,0 +1,23 @@
+<%- include('../partials/header', { title: 'Product Form | Dagwood' }) %>
+<main class="container my-5" style="max-width: 600px">
+  <h1 class="menu-title mb-4">PRODUCT FORM</h1>
+  <% if (errors.length) { %>
+    <div class="alert alert-danger"><% errors.forEach(e => { %><div><%= e %></div><% }) %></div>
+  <% } %>
+  <form method="post" action="<%= action %>" novalidate>
+    <% [['name','Name'],['price','Price'],['stock','Stock'],['image','Image path, e.g. /imgs/pepsi.jpg']].forEach(([f, label]) => { %>
+      <label class="form-label" for="<%= f %>"><%= label %></label>
+      <input class="form-control mb-3" id="<%= f %>" name="<%= f %>" value="<%= product[f] ?? '' %>">
+    <% }) %>
+    <label class="form-label" for="category">Category</label>
+    <select class="form-select mb-3" id="category" name="category">
+      <option value="">Choose a category</option>
+      <% categories.forEach(c => { %><option value="<%= c %>" <%= product.category === c ? 'selected' : '' %>><%= c %></option><% }) %>
+    </select>
+    <label class="form-label" for="description">Description</label>
+    <textarea class="form-control mb-3" id="description" name="description"><%= product.description %></textarea>
+    <button class="detail-add-btn">Save</button>
+  </form>
+  <p class="back-menu"><a href="/admin/products">← Back to products</a></p>
+</main>
+<%- include('../partials/footer') %>

@@ -1,3 +1,20 @@
-<%- include('../partials/header') %>
-<main class="container my-5"><h1 class="menu-title">ADMIN PRODUCTS</h1></main>
+<%- include('../partials/header', { title: 'Admin Products | Dagwood' }) %>
+<main class="container my-5">
+  <h1 class="menu-title mb-3">ADMIN PRODUCTS</h1>
+  <a class="btn btn-danger mb-3" href="/admin/products/new">Add new product</a>
+  <div class="table-responsive">
+    <table class="table bg-white align-middle">
+      <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+      <% products.forEach(p => { %>
+        <tr>
+          <td><%= p.name %></td><td><%= p.category %></td><td>Rs. <%= p.price.toFixed(2) %></td><td><%= p.stock %></td>
+          <td class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-dark" href="/admin/products/<%= p.id %>/edit">Edit</a>
+            <form method="post" action="/admin/products/<%= p.id %>/delete"><button class="btn btn-sm btn-danger">Delete</button></form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  </div>
+</main>
 <%- include('../partials/footer') %>
