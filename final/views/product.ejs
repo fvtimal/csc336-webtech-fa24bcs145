@@ -1,50 +1,22 @@
 <%- include('partials/header') %>
-
-<!-- Product Details -->
-    <main class="container my-5">
-        <div class="row align-items-center g-4">
-
-            <!-- Product Image -->
-            <div class="col-12 col-md-6">
-                <img
-                    src="/imgs/Cocktail.jpg"
-                    alt="Cocktail sandwich with fries"
-                    class="product-detail-image">
-            </div>
-
-            <!-- Product Information -->
-            <div class="col-12 col-md-6">
-                <p class="detail-category">SANDWICH WITH FRIES</p>
-
-                <h1 class="detail-title">Cocktail (With Fries)</h1>
-
-                <p class="detail-price">Rs. 870</p>
-
-                <p class="detail-description">
-                    saucy, perfectly layered chicken with fresh vegetables and signature sauces, grilled for a rich and satisfying bite.
-                </p>
-
-                <div class="quantity-control">
-                    <label for="quantity">Quantity:</label>
-                    <input
-                        type="number"
-                        id="quantity"
-                        name="quantity"
-                        value="1"
-                        min="1"
-                        max="20">
-                </div>
-
-                <button class="detail-add-btn" type="button">
-                    Add to Cart
-                </button>
-
-                <p class="back-menu">
-                    <a href="/">← Back to Our Menu</a>
-                </p>
-            </div>
-
-        </div>
-    </main>
-
+<main class="container my-5">
+  <div class="row align-items-center g-4">
+    <div class="col-12 col-md-6">
+      <img src="<%= product.image %>" alt="<%= product.name %>" class="product-detail-image">
+    </div>
+    <div class="col-12 col-md-6">
+      <p class="detail-category"><%= product.category.toUpperCase() %></p>
+      <h1 class="detail-title"><%= product.name %></h1>
+      <p class="detail-price">Rs. <%= product.price.toFixed(2) %></p>
+      <p class="detail-description"><%= product.description %></p>
+      <p><strong><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></strong></p>
+      <div class="quantity-control">
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" name="quantity" value="1" min="1" max="20">
+      </div>
+      <button class="detail-add-btn" type="button">Add to Cart</button>
+      <p class="back-menu"><a href="/">← Back to Our Menu</a></p>
+    </div>
+  </div>
+</main>
 <%- include('partials/footer') %>
